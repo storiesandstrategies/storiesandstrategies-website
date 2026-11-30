@@ -1,8 +1,6 @@
-# Stories and Strategies — Mobile-First Preview Build
+# Stories and Strategies — Website Source
 
-> **GUARDRAIL: This is a PREVIEW build. It must never be deployed to, uploaded
-> to, or used to overwrite the live site at https://storiesandstrategies.ca.**
-> The live site was only *read* (public content and image URLs) to build it.
+> **Deploy note:** This repo is the source for the live site at https://storiesandstrategies.ca. It deploys to Kinsta from GitHub (push to `main`). Do not push a change unless Doug has given the publish word for it.
 
 ## What this is
 `stories-and-strategies.html` is a single, self-contained page (inline CSS and
