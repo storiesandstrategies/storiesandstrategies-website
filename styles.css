@@ -396,3 +396,39 @@ body.halloween .halloween-giant-web .spider {
     transform: scale(.3); transform-origin: top right;
   }
 }
+
+.listen-preference {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 1.75rem;
+  font-size: 0.95rem;
+}
+.listen-preference button {
+  border: 1px solid #b8c7d1;
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.35rem 0.8rem;
+}
+.listen-preference button:hover,
+.listen-preference button:focus-visible {
+  border-color: #176b87;
+}
+.listen-preference button.is-selected {
+  background: #176b87;
+  border-color: #176b87;
+  color: #fff;
+}
+.listen-preference [data-listen-status] {
+  color: #526b78;
+}
+.episode-notes-link {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
