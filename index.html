@@ -94,6 +94,59 @@
         <a class="btn btn-ghost" href="#clients">See our shows</a>
       </div>
       <div class="halloween-hero-decor" aria-hidden="true">🎃 👻 🕸️ 👻 🎃</div>
+      <div class="holiday-stage" aria-label="Seasonal greetings animation">
+        <canvas id="holidayCanvas" width="640" height="220" role="img" aria-label="Animated seasonal greetings: Merry Christmas, Happy Hanukkah, and Peace and blessings"></canvas>
+        <div id="holidayCaption" class="holiday-caption" aria-live="off">Merry Christmas</div>
+      </div>
+      <script>
+      (function(){
+        var c=document.getElementById('holidayCanvas'),x=c.getContext('2d'),cap=document.getElementById('holidayCaption');
+        var names=['Merry Christmas','Happy Hanukkah','Peace and blessings'],scene=-1,start=null,running=true;
+        function star(cx,cy,r,col){x.fillStyle=col;x.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;if(i)x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);else x.moveTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.fill()}
+        function panel(){x.fillStyle='rgba(6,30,52,.42)';x.beginPath();x.roundRect(70,6,500,208,18);x.fill()}
+        function draw(now){
+          if(start===null)start=now;
+          var t=(now-start)/1000,idx=Math.floor(t/5)%3,within=t%5;
+          if(idx!==scene){scene=idx;cap.textContent=names[scene]}
+          var fade=Math.min(1,within/.6,(5-within)/.6);
+          x.clearRect(0,0,640,220);x.globalAlpha=Math.max(0,fade);panel();
+          if(scene===0){
+            for(var i=0;i<80;i++){x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(80+(i*83+t*20*(1+i%3))%480,12+(i*47+t*34)%196,1.5+(i%3),0,7);x.fill()}
+            for(var j=0;j<4;j++){var w=168-j*32,y=184-j*38;x.fillStyle=j%2?'#178a55':'#0d6b40';x.beginPath();x.moveTo(320-w/2,y);x.lineTo(320+w/2,y);x.lineTo(320,y-64);x.fill()}
+            x.fillStyle='#7a4a21';x.fillRect(310,184,20,22);star(320,30,17,'#ffd34d');
+            var cols=['#ff5252','#ffd34d','#4fc3f7','#ff8ac2'];
+            for(var k=0;k<30;k++){var ly=64+k*4.2,lw=(ly-30)*.5,px=320+Math.sin(k*2.4)*lw;x.fillStyle=cols[k%4];x.globalAlpha=fade*(.6+.4*Math.sin(t*5+k));x.beginPath();x.arc(px,ly,4.2,0,7);x.fill()}
+          } else if(scene===1){
+            x.strokeStyle='#e3c169';x.lineCap='round';x.lineWidth=7;
+            x.beginPath();x.moveTo(320,198);x.lineTo(320,104);x.stroke();
+            x.beginPath();x.moveTo(248,198);x.lineTo(392,198);x.stroke();
+            for(var m=-4;m<=4;m++){
+              var cx=320+m*34,cy=m===0?66:84; /* centre shamash sits higher */
+              x.strokeStyle='#e3c169';x.lineWidth=5;x.beginPath();x.moveTo(320,156);x.quadraticCurveTo(cx,156,cx,cy+28);x.stroke();
+              x.fillStyle='#f7f1dd';x.fillRect(cx-5,cy,10,26);
+              var fl=1+Math.sin(t*9+m*2)*.16;
+              x.fillStyle='rgba(255,183,3,.28)';x.beginPath();x.arc(cx,cy-11,15*fl,0,7);x.fill();
+              x.fillStyle='#ffb703';x.beginPath();x.ellipse(cx,cy-11,5*fl,11*fl,0,0,7);x.fill();
+              x.fillStyle='#fff3b0';x.beginPath();x.ellipse(cx,cy-9,2.4,6,0,0,7);x.fill();
+            }
+          } else {
+            for(var n=0;n<60;n++){var sx=90+(n*97)%460,sy=18+(n*53)%180;x.globalAlpha=fade*(.35+.65*Math.abs(Math.sin(t*2+n)));star(sx,sy,3+(n%3),'#ffffff')}
+            x.globalAlpha=fade;x.fillStyle='#ffd34d';x.beginPath();x.arc(320,108,62,0,7);x.fill();
+            x.globalCompositeOperation='destination-out';x.beginPath();x.arc(349,94,56,0,7);x.fill();x.globalCompositeOperation='source-over';star(394,74,17,'#ffd34d');
+          }
+          x.globalAlpha=1;
+          if(running)requestAnimationFrame(draw);
+        }
+        if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+          running=false;draw(2500); /* one still scene, no motion */
+        } else {
+          if('IntersectionObserver' in window){
+            new IntersectionObserver(function(e){var vis=e[0].isIntersecting;if(vis&&!running){running=true;start=null;requestAnimationFrame(draw)}else if(!vis){running=false}}).observe(c);
+          }
+          requestAnimationFrame(draw);
+        }
+      })();
+      </script>
       </div>
       <div class="wave" aria-hidden="true" id="wave"></div>
     </div>

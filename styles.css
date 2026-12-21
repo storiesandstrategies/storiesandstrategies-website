@@ -432,3 +432,12 @@ body.halloween .halloween-giant-web .spider {
   font-weight: 600;
   margin-top: 0.5rem;
 }
+.holiday-rotator{position:relative;height:64px;margin-top:28px;overflow:hidden}
+.holiday-card{position:absolute;inset:0;display:flex;align-items:center;gap:14px;font-size:1.35rem;font-weight:700;opacity:0;transform:translateY(18px);animation:holidayCycle 12s infinite}
+.holiday-card:nth-child(2){animation-delay:4s}.holiday-card:nth-child(3){animation-delay:8s}
+.holiday-card .icon{font-size:2.2rem;animation:holidayFloat 2s ease-in-out infinite alternate}
+@keyframes holidayCycle{0%{opacity:0;transform:translateY(18px)}6%,28%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-18px)}}
+@keyframes holidayFloat{from{transform:translateY(-3px) rotate(-3deg)}to{transform:translateY(3px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.holiday-card{animation:none;position:static;opacity:1}.holiday-card:nth-child(n+2){display:none}}
+
+.holiday-stage{margin-top:20px;max-width:440px}.holiday-stage canvas{width:100%;height:auto;display:block}.holiday-caption{font-size:1.2rem;font-weight:700;margin-top:2px}
