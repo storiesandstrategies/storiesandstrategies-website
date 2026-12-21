@@ -95,18 +95,18 @@
       </div>
       <div class="halloween-hero-decor" aria-hidden="true">🎃 👻 🕸️ 👻 🎃</div>
       <div class="holiday-stage" aria-label="Seasonal greetings animation">
-        <canvas id="holidayCanvas" width="640" height="220" role="img" aria-label="Animated seasonal greetings: Merry Christmas, Happy Hanukkah, and Peace and blessings"></canvas>
+        <canvas id="holidayCanvas" width="640" height="220" role="img" aria-label="Animated seasonal greetings: Merry Christmas, Happy Hanukkah, Peace and blessings, Happy Bodhi Day, and Happy Gurpurab"></canvas>
         <div id="holidayCaption" class="holiday-caption" aria-live="off">Merry Christmas</div>
       </div>
       <script>
       (function(){
         var c=document.getElementById('holidayCanvas'),x=c.getContext('2d'),cap=document.getElementById('holidayCaption');
-        var names=['Merry Christmas','Happy Hanukkah','Peace and blessings'],scene=-1,start=null,running=true;
+        var names=['Merry Christmas','Happy Hanukkah','Peace and blessings','Happy Bodhi Day','Happy Gurpurab'],scene=-1,start=null,running=true;
         function star(cx,cy,r,col){x.fillStyle=col;x.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;if(i)x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);else x.moveTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.fill()}
         function panel(){x.fillStyle='rgba(6,30,52,.42)';x.beginPath();x.roundRect(70,6,500,208,18);x.fill()}
         function draw(now){
           if(start===null)start=now;
-          var t=(now-start)/1000,idx=Math.floor(t/5)%3,within=t%5;
+          var t=(now-start)/1000,idx=Math.floor(t/5)%5,within=t%5;
           if(idx!==scene){scene=idx;cap.textContent=names[scene]}
           var fade=Math.min(1,within/.6,(5-within)/.6);
           x.clearRect(0,0,640,220);x.globalAlpha=Math.max(0,fade);panel();
@@ -129,6 +129,20 @@
               x.fillStyle='#ffb703';x.beginPath();x.ellipse(cx,cy-11,5*fl,11*fl,0,0,7);x.fill();
               x.fillStyle='#fff3b0';x.beginPath();x.ellipse(cx,cy-9,2.4,6,0,0,7);x.fill();
             }
+          } else if(scene===3){
+            /* Bodhi tree with falling leaves and lotus */
+            x.strokeStyle='#6b4a2b';x.lineWidth=14;x.lineCap='round';x.beginPath();x.moveTo(320,204);x.quadraticCurveTo(314,150,320,104);x.stroke();
+            x.lineWidth=7;for(var b=-2;b<=2;b++){x.beginPath();x.moveTo(320,126);x.quadraticCurveTo(320+b*42,104,320+b*58,76-Math.abs(b)*4);x.stroke()}
+            for(var lf=0;lf<46;lf++){var lx=320+Math.sin(lf*2.7)*(58+(lf%5)*13),ly=54+(lf*29)%66;x.fillStyle=lf%3?'#2e9e62':'#57c785';x.beginPath();x.ellipse(lx,ly,10,6,lf,0,7);x.fill()}
+            for(var fd=0;fd<18;fd++){var fx=190+(fd*61+t*16)%260,fy=70+(fd*43+t*26)%118;x.fillStyle='rgba(120,220,160,.9)';x.beginPath();x.ellipse(fx,fy,6,3,t+fd,0,7);x.fill()}
+            for(var pt=-2;pt<=2;pt++){x.fillStyle=pt?'#f4a7c3':'#f7c3d6';x.beginPath();x.ellipse(320+pt*22,198-Math.abs(pt)*3,20,11,pt*.45,0,7);x.fill()}
+            x.fillStyle='#ffd34d';x.beginPath();x.arc(320,188,7+Math.sin(t*3),0,7);x.fill();
+          } else if(scene===4){
+            /* Khanda-inspired emblem with diya lights, drawn respectfully as light motif */
+            x.strokeStyle='#f59e0b';x.lineWidth=7;x.beginPath();x.arc(320,104,52,0,7);x.stroke();
+            x.fillStyle='#f59e0b';x.beginPath();x.moveTo(320,34);x.lineTo(334,92);x.lineTo(320,150);x.lineTo(306,92);x.closePath();x.fill();
+            x.strokeStyle='#fbbf24';x.lineWidth=6;x.beginPath();x.arc(258,116,44,-.7,1.9);x.stroke();x.beginPath();x.arc(382,116,44,1.2,3.85);x.stroke();
+            for(var d=-3;d<=3;d++){var dx=320+d*44,dy=196;x.fillStyle='#8a4b16';x.beginPath();x.ellipse(dx,dy,18,7,0,0,7);x.fill();var dfl=1+Math.sin(t*8+d*2)*.18;x.fillStyle='#ffb703';x.beginPath();x.ellipse(dx,dy-13,5*dfl,11*dfl,0,0,7);x.fill();x.fillStyle='#fff3b0';x.beginPath();x.ellipse(dx,dy-11,2.4,6,0,0,7);x.fill()}
           } else {
             for(var n=0;n<60;n++){var sx=90+(n*97)%460,sy=18+(n*53)%180;x.globalAlpha=fade*(.35+.65*Math.abs(Math.sin(t*2+n)));star(sx,sy,3+(n%3),'#ffffff')}
             x.globalAlpha=fade;x.fillStyle='#ffd34d';x.beginPath();x.arc(320,108,62,0,7);x.fill();
