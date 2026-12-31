@@ -350,53 +350,6 @@
 }
 .listen-btn svg { width: 21px; height: 21px; flex: none; }
 
-/* Halloween 2026 (Oct 30-31 only). The gate script adds .halloween to <body>
-   only before Sun Nov 1, 2026, 5:00 AM MT (11:00 UTC), so everything below
-   vanishes on its own. Delete this block after the weekend to clean up. */
-.halloween-banner { display: none; }
-body.halloween .halloween-banner {
-  display: block; background: #1c2730; color: #F7941D; text-align: center;
-  font-family: var(--display); font-weight: 600; letter-spacing: .04em;
-  padding: 10px 16px; font-size: 1.05rem;
-}
-/* Large Halloween dressing in the hero: pumpkins, ghosts, spider webs. */
-.halloween-hero-decor, .halloween-web { display: none; }
-body.halloween .hero { position: relative; overflow: hidden; }
-body.halloween .halloween-hero-decor {
-  display: block; text-align: center; font-size: 64px; line-height: 1.2;
-  letter-spacing: .22em; margin-top: 28px;
-}
-body.halloween .halloween-web {
-  display: block; position: absolute; top: 14px; font-size: 64px; line-height: 1;
-  opacity: .9; pointer-events: none;
-}
-body.halloween .halloween-web.left { left: 18px; }
-/* Giant web across the top-right of the homepage, with a spider crawling across it. */
-.halloween-giant-web { display: none; }
-body.halloween .halloween-giant-web {
-  display: block; position: absolute; top: 20px; right: 120px; z-index: 5;
-  font-size: 750px; line-height: 1; opacity: .55; pointer-events: none;
-}
-body.halloween .halloween-giant-web .spider {
-  position: absolute; top: 90px; right: 120px; font-size: 138px; line-height: 1;
-  animation: spider-crawl 16s ease-in-out infinite;
-}
-@keyframes spider-crawl {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  25% { transform: translate(-210px, 180px) rotate(-20deg); }
-  50% { transform: translate(-420px, 390px) rotate(15deg); }
-  75% { transform: translate(-210px, 570px) rotate(-10deg); }
-  100% { transform: translate(0, 0) rotate(0deg); }
-}
-@media (max-width: 640px) {
-  body.halloween .halloween-hero-decor { font-size: 42px; letter-spacing: .14em; }
-  body.halloween .halloween-web { display: none; }
-  body.halloween .halloween-giant-web {
-    display: block; top: 8px; right: 8px;
-    transform: scale(.3); transform-origin: top right;
-  }
-}
-
 .listen-preference {
   display: flex;
   flex-wrap: wrap;
