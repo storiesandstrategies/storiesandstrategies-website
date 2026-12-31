@@ -8,18 +8,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Stories and Strategies: Podcast Production Agency</title>
-<meta name="description" content="Stories and Strategies is a podcast production agency for influential brands, corporations and people. We create, grow and monetize podcasts. 25+ client shows on air.">
+<title>Stories and Strategies: We Build Authority</title>
+<meta name="description" content="Stories and Strategies builds authority for brands, corporations and leaders. We read and translate the record, and prove it every month. 25+ client shows on air.">
 <link rel="icon" href="/images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://storiesandstrategies.ca/">
-<meta property="og:title" content="Stories and Strategies: Podcast Production Agency">
-<meta property="og:description" content="Podcast production for influential brands, corporations and people. 25+ client shows on air.">
+<meta property="og:title" content="Stories and Strategies: We Build Authority">
+<meta property="og:description" content="Authority building for brands, corporations and leaders. 25+ client shows on air.">
 <meta property="og:image" content="https://storiesandstrategies.ca/images/podcast-art.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Stories and Strategies: Podcast Production Agency">
-<meta name="twitter:description" content="Podcast production for influential brands, corporations and people. 25+ client shows on air.">
+<meta name="twitter:title" content="Stories and Strategies: We Build Authority">
+<meta name="twitter:description" content="Authority building for brands, corporations and leaders. 25+ client shows on air.">
 <meta name="twitter:image" content="https://storiesandstrategies.ca/images/podcast-art.jpg">
 <script type="application/ld+json">
 {
@@ -28,7 +28,7 @@
   "name": "Stories and Strategies",
   "url": "https://storiesandstrategies.ca/",
   "logo": "https://storiesandstrategies.ca/images/logo.png",
-  "description": "Podcast production agency for influential brands, corporations and people. 25+ client shows on air.",
+  "description": "Authority building for brands, corporations and leaders. 25+ client shows on air.",
   "email": "info@storiesandstrategies.ca",
   "sameAs": [
     "https://facebook.com/storiesandstrategies",
@@ -63,7 +63,7 @@
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
     <ul class="nav-links" id="nav-links">
       <li><a href="/#about">About</a></li>
-      <li><a href="/#services">Services</a></li>
+      <li><a href="/#services">Authority</a></li>
       <li><a href="/#team">Team</a></li>
       <li><a href="/#clients">Clients</a></li>
       <li><a href="/episodes/">Our Podcast</a></li>
@@ -79,83 +79,13 @@
   <section class="hero">
     <div class="wrap">
       <div>
-      <h1>Podcast production for influential
-        <span class="rotator" aria-live="polite">
-          <span class="on">brands</span><span>corporations</span><span>people</span><span>leaders</span>
-        </span>
-      </h1>
-      <p class="lead">Is your brand being heard? We take the time to understand your business strategy and how a podcast weaves into it, then develop content that’s engaging, entertaining, and driven by measurable results.</p>
+      <h1>We build authority for <span class="rotator" aria-live="polite"><span class="on">brands</span><span>corporations</span><span>people</span><span>leaders</span></span></h1>
+      <p class="lead">Anyone can record a podcast now. Authority is harder. We build yours episode by episode, place it where your audience already listens and reads, then read the record back to you every month and tell you, in plain language, whether your authority is building, holding, or slipping, and what we change next.</p>
       <div class="hero-ctas">
         <a class="btn" href="https://calendly.com/storiesandstrategies" target="_blank" rel="noopener">Book a free consultation</a>
-        <a class="btn btn-ghost" href="#clients">See our shows</a>
+        <a class="btn btn-ghost" href="#clients">See the proof</a>
       </div>
-      <div class="holiday-stage" aria-label="Seasonal greetings animation">
-        <canvas id="holidayCanvas" width="640" height="220" role="img" aria-label="Animated seasonal greetings: Merry Christmas, Happy Hanukkah, Peace and blessings, Happy Bodhi Day, and Happy Gurpurab"></canvas>
-        <div id="holidayCaption" class="holiday-caption" aria-live="off">Merry Christmas</div>
-      </div>
-      <script>
-      (function(){
-        var c=document.getElementById('holidayCanvas'),x=c.getContext('2d'),cap=document.getElementById('holidayCaption');
-        var names=['Merry Christmas','Happy Hanukkah','Peace and blessings','Happy Bodhi Day','Happy Gurpurab'],scene=-1,start=null,running=true;
-        function star(cx,cy,r,col){x.fillStyle=col;x.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;if(i)x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);else x.moveTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.fill()}
-        function panel(){x.fillStyle='rgba(6,30,52,.42)';x.beginPath();x.roundRect(70,6,500,208,18);x.fill()}
-        function draw(now){
-          if(start===null)start=now;
-          var t=(now-start)/1000,idx=Math.floor(t/5)%5,within=t%5;
-          if(idx!==scene){scene=idx;cap.textContent=names[scene]}
-          var fade=Math.min(1,within/.6,(5-within)/.6);
-          x.clearRect(0,0,640,220);x.globalAlpha=Math.max(0,fade);panel();
-          if(scene===0){
-            for(var i=0;i<80;i++){x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(80+(i*83+t*20*(1+i%3))%480,12+(i*47+t*34)%196,1.5+(i%3),0,7);x.fill()}
-            for(var j=0;j<4;j++){var w=168-j*32,y=184-j*38;x.fillStyle=j%2?'#178a55':'#0d6b40';x.beginPath();x.moveTo(320-w/2,y);x.lineTo(320+w/2,y);x.lineTo(320,y-64);x.fill()}
-            x.fillStyle='#7a4a21';x.fillRect(310,184,20,22);star(320,30,17,'#ffd34d');
-            var cols=['#ff5252','#ffd34d','#4fc3f7','#ff8ac2'];
-            for(var k=0;k<30;k++){var ly=64+k*4.2,lw=(ly-30)*.5,px=320+Math.sin(k*2.4)*lw;x.fillStyle=cols[k%4];x.globalAlpha=fade*(.6+.4*Math.sin(t*5+k));x.beginPath();x.arc(px,ly,4.2,0,7);x.fill()}
-          } else if(scene===1){
-            x.strokeStyle='#e3c169';x.lineCap='round';x.lineWidth=7;
-            x.beginPath();x.moveTo(320,198);x.lineTo(320,104);x.stroke();
-            x.beginPath();x.moveTo(248,198);x.lineTo(392,198);x.stroke();
-            for(var m=-4;m<=4;m++){
-              var cx=320+m*34,cy=m===0?66:84; /* centre shamash sits higher */
-              x.strokeStyle='#e3c169';x.lineWidth=5;x.beginPath();x.moveTo(320,156);x.quadraticCurveTo(cx,156,cx,cy+28);x.stroke();
-              x.fillStyle='#f7f1dd';x.fillRect(cx-5,cy,10,26);
-              var fl=1+Math.sin(t*9+m*2)*.16;
-              x.fillStyle='rgba(255,183,3,.28)';x.beginPath();x.arc(cx,cy-11,15*fl,0,7);x.fill();
-              x.fillStyle='#ffb703';x.beginPath();x.ellipse(cx,cy-11,5*fl,11*fl,0,0,7);x.fill();
-              x.fillStyle='#fff3b0';x.beginPath();x.ellipse(cx,cy-9,2.4,6,0,0,7);x.fill();
-            }
-          } else if(scene===3){
-            /* Bodhi tree with falling leaves and lotus */
-            x.strokeStyle='#6b4a2b';x.lineWidth=14;x.lineCap='round';x.beginPath();x.moveTo(320,204);x.quadraticCurveTo(314,150,320,104);x.stroke();
-            x.lineWidth=7;for(var b=-2;b<=2;b++){x.beginPath();x.moveTo(320,126);x.quadraticCurveTo(320+b*42,104,320+b*58,76-Math.abs(b)*4);x.stroke()}
-            for(var lf=0;lf<46;lf++){var lx=320+Math.sin(lf*2.7)*(58+(lf%5)*13),ly=54+(lf*29)%66;x.fillStyle=lf%3?'#2e9e62':'#57c785';x.beginPath();x.ellipse(lx,ly,10,6,lf,0,7);x.fill()}
-            for(var fd=0;fd<18;fd++){var fx=190+(fd*61+t*16)%260,fy=70+(fd*43+t*26)%118;x.fillStyle='rgba(120,220,160,.9)';x.beginPath();x.ellipse(fx,fy,6,3,t+fd,0,7);x.fill()}
-            for(var pt=-2;pt<=2;pt++){x.fillStyle=pt?'#f4a7c3':'#f7c3d6';x.beginPath();x.ellipse(320+pt*22,198-Math.abs(pt)*3,20,11,pt*.45,0,7);x.fill()}
-            x.fillStyle='#ffd34d';x.beginPath();x.arc(320,188,7+Math.sin(t*3),0,7);x.fill();
-          } else if(scene===4){
-            /* Khanda-inspired emblem with diya lights, drawn respectfully as light motif */
-            x.strokeStyle='#f59e0b';x.lineWidth=7;x.beginPath();x.arc(320,104,52,0,7);x.stroke();
-            x.fillStyle='#f59e0b';x.beginPath();x.moveTo(320,34);x.lineTo(334,92);x.lineTo(320,150);x.lineTo(306,92);x.closePath();x.fill();
-            x.strokeStyle='#fbbf24';x.lineWidth=6;x.beginPath();x.arc(258,116,44,-.7,1.9);x.stroke();x.beginPath();x.arc(382,116,44,1.2,3.85);x.stroke();
-            for(var d=-3;d<=3;d++){var dx=320+d*44,dy=196;x.fillStyle='#8a4b16';x.beginPath();x.ellipse(dx,dy,18,7,0,0,7);x.fill();var dfl=1+Math.sin(t*8+d*2)*.18;x.fillStyle='#ffb703';x.beginPath();x.ellipse(dx,dy-13,5*dfl,11*dfl,0,0,7);x.fill();x.fillStyle='#fff3b0';x.beginPath();x.ellipse(dx,dy-11,2.4,6,0,0,7);x.fill()}
-          } else {
-            for(var n=0;n<60;n++){var sx=90+(n*97)%460,sy=18+(n*53)%180;x.globalAlpha=fade*(.35+.65*Math.abs(Math.sin(t*2+n)));star(sx,sy,3+(n%3),'#ffffff')}
-            x.globalAlpha=fade;x.fillStyle='#ffd34d';x.beginPath();x.arc(320,108,62,0,7);x.fill();
-            x.globalCompositeOperation='destination-out';x.beginPath();x.arc(349,94,56,0,7);x.fill();x.globalCompositeOperation='source-over';star(394,74,17,'#ffd34d');
-          }
-          x.globalAlpha=1;
-          if(running)requestAnimationFrame(draw);
-        }
-        if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-          running=false;draw(2500); /* one still scene, no motion */
-        } else {
-          if('IntersectionObserver' in window){
-            new IntersectionObserver(function(e){var vis=e[0].isIntersecting;if(vis&&!running){running=true;start=null;requestAnimationFrame(draw)}else if(!vis){running=false}}).observe(c);
-          }
-          requestAnimationFrame(draw);
-        }
-      })();
-      </script>
+      <div class="newyear" aria-label="Happy New Year">Happy New Year</div>
       </div>
       <div class="wave" aria-hidden="true" id="wave"></div>
     </div>
@@ -177,34 +107,48 @@
     <div class="wrap about-grid">
       <div>
         <div class="eyebrow">About us</div>
-        <h2>Attention grabbing podcasts, built on strategy</h2>
-        <p>Whether your focus is global or community targeted, Stories and Strategies produces attention grabbing podcasts.</p>
-        <p>We take the time to understand your business strategy and how a podcast weaves into that. Then, we develop content that’s engaging, entertaining, and driven by measurable results.</p>
-        <p>Our team is made up of seasoned professionals in audio and video production, strategic communications and marketing planning, and presentation training.</p>
+        <h2>We don’t own the record. We read and translate it.</h2>
+        <p>Your record lives in Apple Podcasts, Spotify, YouTube, your newsletter and your own systems. The numbers are free. The judgment is not.</p>
+        <p>We take the time to understand your business strategy and how a podcast weaves into it. Then we build the show, grow its audience, earn its placements, and translate what listeners actually did into decisions you can approve.</p>
+        <p>Production is how we work. Authority is what you buy. Our team brings audio and video production, strategic communications, marketing planning and presentation training to one job: making the right people trust your voice.</p>
       </div>
       <img src="images/studio-mic.png" alt="Stories and Strategies" loading="lazy" width="320" height="320">
     </div>
   </section>
 
-  <!-- SERVICES -->
+  <!-- AUTHORITY OFFERS -->
   <section id="services" class="services">
     <div class="wrap">
       <div class="eyebrow">Work with us</div>
-      <h2>How we help</h2>
+      <h2>Three ways we build authority</h2>
       <div class="svc-grid">
         <article class="svc">
-          <h3>Create</h3>
-          <p>From concept to your first stream, we’re with you every step: music, promos, recording, editing, and getting your show found on every major platform.</p>
+          <h3>Authority Audit</h3>
+          <p>We read your current record, your show, your guests, your completion, your placements, your competitors, and tell you plainly where your authority stands and what is holding it back. You get a verdict and a plan, whether you hire us after or not.</p>
         </article>
         <article class="svc">
-          <h3>Grow</h3>
-          <p>Most listeners discover new shows from other podcasts. We build and run your growth plan, promo, interview, intro and feed swaps, using podcast specific analytics.</p>
+          <h3>Launch Sprint</h3>
+          <p>From concept to first episodes, we build the show your strategy needs: positioning, format, host coaching, recording, editing, and getting found on every major platform. Tight episodes. The right guests. A launch that sounds like you mean it.</p>
         </article>
         <article class="svc">
-          <h3>Coaching</h3>
-          <p>Media and presentation coaching since 2001, for CEOs, TED speakers, Olympic athletes and hosts who want to sound their best on mic.</p>
+          <h3>Authority Engine</h3>
+          <p>Your ongoing authority system. Episodes, video, clips, newsletter and blog branches, guest booking, promo and feed swaps, recommendation swaps and placements, run every month and reported in your Monthly Authority Report.</p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- MONTHLY AUTHORITY REPORT -->
+  <section id="authority-report">
+    <div class="wrap about-grid">
+      <div>
+        <div class="eyebrow">Every month</div>
+        <h2>The Monthly Authority Report</h2>
+        <p>Most producers send you download charts. We send you a verdict.</p>
+        <p>Every month we read the record across Apple Podcasts, Spotify, YouTube and your newsletter, and translate it into plain language: is your authority building, holding, or slipping? Which guests held listeners and which lost them? Where were you placed, recommended and quoted? What do we change next month?</p>
+        <p>The report ends with decisions, not charts. Episode length, guest targets, topics to repeat and topics to drop, and one clear recommendation you can approve.</p>
+      </div>
+      <img src="images/studio-mic.png" alt="Stories and Strategies" loading="lazy" width="320" height="320">
     </div>
   </section>
 
@@ -219,7 +163,7 @@
           <div>
             <h3>Doug Downs</h3>
             <div class="role">Founder</div>
-            <p>Doug is a sought after podcast producer specializing in podcast development, analytics, and marketing.</p>
+            <p>Doug is a sought after podcast producer specializing in podcast development, audience judgment, and marketing. He reads the record and tells clients what it means.</p>
             <p>His experience includes award winning radio and TV journalism, leading communications strategies for corporations on multibillion dollar projects, and media &amp; presentation coaching with executives, politicians, Olympic athletes, and TED Talk presenters.</p>
           </div>
         </article>
@@ -228,7 +172,7 @@
           <div>
             <h3>Emily Page</h3>
             <div class="role">Co-Owner, Operations Lead</div>
-            <p>Emily plays a pivotal part in orchestrating episode bookings and conducting thorough research and analysis for podcast development.</p>
+            <p>Emily plays a pivotal part in orchestrating episode bookings and conducting the research and analysis behind each Monthly Authority Report.</p>
             <p>Her enthusiasm for learning and dedication to her craft make her an invaluable asset to the Stories and Strategies team.</p>
           </div>
         </article>
@@ -277,7 +221,7 @@
   <section id="clients">
     <div class="wrap">
       <div class="eyebrow">Brands we work with</div>
-      <h2>25+ client shows on air</h2>
+      <h2>25+ client shows building authority</h2>
       <div class="covers-marquee">
         <div class="covers covers-track" id="covers"></div>
       </div>
@@ -418,8 +362,8 @@
           <figcaption class="who"><img src="images/clients/kadie-philp.jpg" alt="Kadie Philp, Commissioner of the Pay Equity Commission" loading="lazy"><div><b>Kadie Philp</b><small>Commissioner of the Pay Equity Commission</small></div></figcaption>
         </figure>
         <figure class="quote">
-          <blockquote>Doug, Emily and the team at Stories and Strategies have worked with RE/MAX Hallmark for the past four years, beginning with the Realty Life podcast. Since launch, the podcast has grown successfully within its target market. As a result of that success, RE/MAX Hallmark now produces three podcasts with Stories and Strategies and is actively encouraging its Realtors to develop more. We would recommend Stories and Strategies to organizations looking to build and expand a podcast presence.</blockquote>
-          <figcaption class="who"><img src="images/clients/ken-mclachlan.jpg" alt="Ken McLachlan, Chief Executive Officer of RE/MAX Hallmark" loading="lazy"><div><b>Ken McLachlan</b><small>Chief Executive Officer, RE/MAX Hallmark</small></div></figcaption>
+          <blockquote>Doug, Emily and the team at Stories and Strategies have worked with REMAX Hallmark for the past four years, beginning with the Realty Life podcast. Since launch, the podcast has grown successfully within its target market. As a result of that success, REMAX Hallmark now produces three podcasts with Stories and Strategies and is actively encouraging its Realtors to develop more. We would recommend Stories and Strategies to organizations looking to build and expand a podcast presence.</blockquote>
+          <figcaption class="who"><img src="images/clients/ken-mclachlan.jpg" alt="Ken McLachlan, Chief Executive Officer of REMAX Hallmark" loading="lazy"><div><b>Ken McLachlan</b><small>Chief Executive Officer, REMAX Hallmark</small></div></figcaption>
         </figure>
         <figure class="quote">
           <blockquote>I’ve spent my career inside the podcast industry, selling ads, running listening platforms, leading creator tools, and advising networks of all sizes. I’ve guested on close to a hundred shows. But when it came time to finally launch my own podcast, Podcast Network Insights, there was really only one team I wanted to work with. Doug, Emily and the crew at Stories and Strategies were my first call, and honestly, they’ve exceeded every expectation. They bring the same strategic thinking and production quality to my show that I’ve seen them deliver for clients across the industry. I couldn’t be happier with the partnership, and I’d recommend them to anyone serious about doing podcasting right.</blockquote>
@@ -457,7 +401,7 @@
   <section id="contact">
     <div class="wrap contact">
       <div class="eyebrow">Contact us</div>
-      <h2>Let’s get your brand heard</h2>
+      <h2>Let’s build your authority</h2>
       <p>Tell us about your podcast idea. Email us anytime and we’ll get back to you.</p>
       <a class="email-link" href="mailto:info@storiesandstrategies.ca">Email Us</a>
       <p><a class="btn" href="https://calendly.com/storiesandstrategies" target="_blank" rel="noopener">Book a free consultation</a></p>
