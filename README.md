@@ -65,3 +65,21 @@ session's page was lost.
   testimonial headshots, client cover art, the podcast artwork
   (`2026/02/Untitled-design-60*.png`), and the hero background
   (`2022/07/Mic-and-pop-screen-scaled-1.jpg`).
+
+## Sitemap (automatic)
+
+`sitemap.xml` regenerates from the filesystem. After building any new
+episode page or newsletter issue, run:
+
+    python3 _tools/update-sitemap.py
+
+It preserves existing entries and adds any missing episode/newsletter
+pages; running it twice changes nothing the second time. To make it
+automatic on every commit, install the pre-commit hook once:
+
+    cp _tools/hooks/pre-commit .git/hooks/pre-commit
+    chmod +x .git/hooks/pre-commit
+
+The hook runs the script and stages `sitemap.xml`, so a commit adding an
+episode updates the sitemap in the same commit. Episode page builds must
+run the script (or rely on the hook) before publishing.

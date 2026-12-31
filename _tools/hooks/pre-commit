@@ -1,0 +1,9 @@
+#!/bin/sh
+# Auto-update sitemap.xml so a commit adding an episode or newsletter
+# page always includes it in the sitemap.
+# Install once:  cp _tools/hooks/pre-commit .git/hooks/pre-commit
+#                chmod +x .git/hooks/pre-commit
+set -e
+cd "$(git rev-parse --show-toplevel)"
+python3 _tools/update-sitemap.py
+git add sitemap.xml

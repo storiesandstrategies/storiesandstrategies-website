@@ -319,22 +319,8 @@ def main():
     open(ap, 'w', encoding='utf-8').write(ah)
     print('archive updated')
 
-    # sitemap
-    sp = os.path.join(SITE, 'sitemap.xml')
-    sx = open(sp, encoding='utf-8').read()
-    new_url = '''  <url>
-    <loc>%s</loc>
-    <lastmod>%s</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-</urlset>''' % (url, post_date)
-    if url not in sx:
-        sx = sx.replace('</urlset>', new_url)
-        open(sp, 'w', encoding='utf-8').write(sx)
-        print('sitemap updated')
-    else:
-        print('sitemap already lists this url, skipped')
+    # sitemap: regenerate from filesystem (episodes + newsletter)
+    os.system('python3 %s' % os.path.join(SITE, '_tools', 'update-sitemap.py'))
 
     json.dump({'slug': slug, 'built_at': datetime.now().isoformat()},
               open(WATERMARK, 'w'))

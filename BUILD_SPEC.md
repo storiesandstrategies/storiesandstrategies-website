@@ -45,3 +45,12 @@ iPhone. This is a PREVIEW ONLY — never deploy to or modify the live site.
   preferred; hotlink images from the live site where the prior session did).
 - `README.md`: what this is, the placeholder list, and the guardrail that
   this is a preview build, not the live site.
+
+## Sitemap rule (added Dec 31, 2026)
+
+Every episode page build must finish by running
+`python3 _tools/update-sitemap.py`, which regenerates `sitemap.xml` from
+the filesystem (all episode and newsletter pages, template excluded,
+existing entries preserved, idempotent). A git pre-commit hook in
+`_tools/hooks/pre-commit` does this automatically once installed
+(`cp _tools/hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit`).
